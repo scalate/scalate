@@ -31,7 +31,7 @@ jobs:
       with:
         java-version: ${{ matrix.java }}
         distribution: temurin
-    - uses: sbt/setup-sbt@v1.5.15
+    - uses: sbt/setup-sbt@v1.5.16
     - name: Run tests
       run: |
         case ${{ matrix.scala }} in
