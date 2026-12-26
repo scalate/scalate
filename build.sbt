@@ -48,11 +48,11 @@ lazy val scalateUtil = scalateProject("util").scalateSettings.published
       junit % Test,
       logbackClassic % Test,
       slf4jApi,
-      scalaParserCombinators.value,
-      scalaXml.value,
+      scalaParserCombinators,
+      scalaXml,
       scalaCollectionCompat,
     ),
-    libraryDependencies ++= scalaTest.value.map(_ % Test),
+    libraryDependencies ++= scalaTest.map(_ % Test),
   )
 
 lazy val scalateCore = scalateProject("core").scalateSettings.published
@@ -67,7 +67,7 @@ lazy val scalateCore = scalateProject("core").scalateSettings.published
       junit % Test,
       json4s % Test
     ),
-    libraryDependencies ++= scalaTest.value.map(_ % Test),
+    libraryDependencies ++= scalaTest.map(_ % Test),
     libraryDependencies += scalaCompiler.value,
     buildInfoPackage := "org.fusesource.scalate.buildinfo"
   )
@@ -85,7 +85,7 @@ lazy val scalateTest = scalateProject("test").scalateSettings.published
       junit,
       seleniumDriver
     ),
-    libraryDependencies ++= scalaTest.value,
+    libraryDependencies ++= scalaTest,
     description := "Scalate Test Support Classes."
   )
 
@@ -100,7 +100,7 @@ lazy val scalateGuice = scalateProject("guice").scalateSettings.published
       junit % Test,
       logbackClassic % Test
     ),
-    libraryDependencies ++= scalaTest.value.map(_ % Test),
+    libraryDependencies ++= scalaTest.map(_ % Test),
     description := "Guice integration for a Jersey based Scalate web application."
   )
 
@@ -121,7 +121,7 @@ lazy val scalateJspConverter = scalateProject("jsp-converter").scalateSettings.p
       junit % Test,
       logbackClassic % Test
     ),
-    libraryDependencies ++= scalaTest.value.map(_ % Test),
+    libraryDependencies ++= scalaTest.map(_ % Test),
     description := "Converter for JSP to SSP",
     buildInfoPackage := "org.fusesource.scalate.converter.buildinfo"
   )
@@ -147,7 +147,7 @@ lazy val scalateSpringMVC = scalateProject("spring-mvc").scalateSettings.publish
       scalaCollectionCompat,
       junit % Test
     ),
-    libraryDependencies ++= scalaTest.value.map(_ % Test),
+    libraryDependencies ++= scalaTest.map(_ % Test),
     description := "Scalate Spring MVC integration.",
     buildInfoPackage := "org.fusesource.scalate.spring.buildinfo"
   )
