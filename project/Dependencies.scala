@@ -13,7 +13,7 @@ object Dependencies {
       case Some((3, _)) =>
         "org.scala-lang" %% "scala3-compiler" % scalaVersion.value
       case _ =>
-        "org.scala-lang" % "scala-compiler" % scalaVersion.value
+        ("org.scala-lang" % "scala-compiler" % scalaVersion.value).exclude("org.jline" % "jline")
     }
   )
 
