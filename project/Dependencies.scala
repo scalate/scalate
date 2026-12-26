@@ -4,13 +4,9 @@ import sbt.*
 /** Build dependency and repository definitions. */
 object Dependencies {
 
-  val scalaParserCombinators = Def.setting(
-    "org.scala-lang.modules" %% "scala-parser-combinators" % "2.5.0"
-  )
+  val scalaParserCombinators = "org.scala-lang.modules" %% "scala-parser-combinators" % "2.5.0"
 
-  val scalaXml = Def.setting(
-    "org.scala-lang.modules" %% "scala-xml" % "2.5.0"
-  )
+  val scalaXml = "org.scala-lang.modules" %% "scala-xml" % "2.5.0"
 
   val scalaCompiler = Def.setting(
     CrossVersion.partialVersion(scalaVersion.value) match {
@@ -41,13 +37,11 @@ object Dependencies {
   val osgiCore = "org.osgi" % "org.osgi.core" % "6.0.0"
   val rhinoCoffeeScript = "tv.cntt" % "rhinocoffeescript" % "1.12.7"
   val scalamd = ("org.scalatra.scalate" %% "scalamd" % "1.8.0")
-  val scalaTest = Def.setting {
-    Seq(
-      "org.scalatest" %% "scalatest-funsuite" % "3.2.20",
-      "org.scalatest" %% "scalatest-shouldmatchers" % "3.2.20",
-      "org.scalatestplus" %% "junit-4-13" % "3.2.20.0",
-    )
-  }
+  val scalaTest = Seq(
+    "org.scalatest" %% "scalatest-funsuite" % "3.2.20",
+    "org.scalatest" %% "scalatest-shouldmatchers" % "3.2.20",
+    "org.scalatestplus" %% "junit-4-13" % "3.2.20.0",
+  )
   val seleniumDriver = "org.seleniumhq.selenium" % "selenium-htmlunit-driver" % "2.52.0"
   val slf4jApi = "org.slf4j" % "slf4j-api" % "2.0.20"
   val springMVC = "org.springframework" % "spring-webmvc" % "5.3.39"
